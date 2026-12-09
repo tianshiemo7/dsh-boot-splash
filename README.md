@@ -100,7 +100,7 @@ powershell -ExecutionPolicy Bypass -File .\install\uninstall-plugin.ps1 -Apply
 powershell -ExecutionPolicy Bypass -File .\desktop\revert-desktop-patch.ps1
 ```
 
-卸载插件后 profile 的 `node_modules` 里会保留 junction 和 pnpm 元数据（DSH 视为已安装，可正常启动）；想彻底清理可以删掉该 profile 的 `node_modules` 与 `pnpm-lock.yaml`。
+卸载会移除 loader 行和 junction，但 profile 的 `node_modules` 与 pnpm 元数据会保留（DSH 视为已安装，可正常启动）；想彻底清理可以删掉该 profile 的 `node_modules` 与 `pnpm-lock.yaml`。
 
 **更新 DSH Desktop 之后**
 
@@ -114,7 +114,7 @@ powershell -ExecutionPolicy Bypass -File .\desktop\revert-desktop-patch.ps1
 
 **① 原生启动窗口（桌面外壳补丁）**
 
-补丁只做三件事，全部集中在两个文件里：
+补丁只做三件事，落在两个已有的 JS 文件里，另外新增一个启动窗口页（`lib/native-ui/startup-splash.html`）：
 
 - 在 `lib/main.js` 的 `host-boot` 之前创建一个无边框启动窗口（460×230，居中，透明度/主题跟随系统），并启动进度读取；
 - 在 `lib/host-process-entry.js` 里，每 120 ms 把 Host 里**真实的插件激活计数**写进 `%APPDATA%\DSH Desktop\startup-progress.jsonl`（`done/total` + 最近激活的插件名）；

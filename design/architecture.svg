@@ -79,9 +79,9 @@
   </g>
 
   <g>
-    <text class="font col-head" x="612" y="222">PLUGIN · CLIENT HALF</text>
-    <text class="font col-body" x="612" y="242">reports milestones after the window paints,</text>
-    <text class="font col-body" x="612" y="259">hands off at the React app commit</text>
+    <text class="font col-head" x="612" y="222">PLUGIN · IN-PAGE OVERLAY</text>
+    <text class="font col-body" x="612" y="242">paints with the served index.html, reports</text>
+    <text class="font col-body" x="612" y="259">milestones, hands off at the app commit</text>
   </g>
 
   <text class="font note" x="48" y="310">Sketch, not to scale. Progress moves on real milestones only — a slow disk never produces a lying bar.</text>
