@@ -1,0 +1,25 @@
+# Dependencies are resolved from the DSH profile at runtime; nothing is vendored.
+node_modules/
+
+# Local-only artifacts.
+.tmp/
+.backup/
+desktop/.state/
+verify/evidence/
+recon/
+test/
+__pycache__/
+*.pyc
+
+# Verification screenshots are machine-specific (they contain the local desktop),
+# except the hand-built design mock.
+*.png
+!design/preview.png
+*.jpg
+*.log
+
+# Editor and OS noise.
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

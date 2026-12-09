@@ -1,0 +1,10 @@
+# dsh-boot-splash — bundle patch.
+#
+# One host row: its package declares `dsh.client`, so @deepseek-ai/dsh-client-modules
+# scans it into window.__DSH_BOOT__ and the browser half (lib/client.js) is served as
+# /plugins/dsh-boot-splash/client.js. The host half (lib/index.js) owns the real work:
+# it pushes the splash markup/style/driver into every served index.html through the
+# webserver's `webserver/index-inject` table.
+- insert:
+    - id: boot-splash
+      name: dsh-boot-splash

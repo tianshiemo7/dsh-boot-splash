@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>dsh-boot-splash — 视觉预览</title>
+    <link rel="stylesheet" href="../assets/splash.css" />
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      }
+      body {
+        margin: 0;
+        padding: 36px 40px 48px;
+        background: #0b0b0c;
+        color: #8a8f98;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #e8e9eb;
+      }
+      p.note {
+        margin: 0 0 28px;
+        font-size: 12px;
+        line-height: 18px;
+        color: #6f7379;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 480px);
+        gap: 30px 34px;
+      }
+      figure {
+        margin: 0;
+      }
+      figcaption {
+        margin-bottom: 10px;
+        font-size: 12px;
+        letter-spacing: 0.02em;
+        color: #9aa0a8;
+      }
+      figcaption b {
+        color: #d6d8db;
+        font-weight: 500;
+      }
+      .frame {
+        position: relative;
+        width: 480px;
+        height: 250px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow:
+          0 0 0 1px rgb(255 255 255 / 8%),
+          0 18px 40px rgb(0 0 0 / 45%);
+      }
+      .frame[data-theme="dark"] {
+        background: #151517;
+      }
+      .frame[data-theme="light"] {
+        background: #fff;
+      }
+      .frame.app {
+        height: 300px;
+      }
+      .frame .dshs {
+        position: absolute;
+        inset: 0;
+      }
+      .frame.app .dshs {
+        top: 34px;
+      }
+      .chrome {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0 12px;
+        box-sizing: border-box;
+        font-size: 11px;
+        color: #8d9299;
+        background: rgb(255 255 255 / 3%);
+        border-bottom: 1px solid rgb(255 255 255 / 6%);
+      }
+      .frame[data-theme="light"] .chrome {
+        background: rgb(0 0 0 / 2%);
+        border-bottom: 1px solid rgb(0 0 0 / 7%);
+        color: #8a8d92;
+      }
+      .dotr {
+        display: flex;
+        gap: 6px;
+        margin-left: auto;
+      }
+      .dotr i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: rgb(255 255 255 / 14%);
+      }
+      .frame[data-theme="light"] .dotr i {
+        background: rgb(0 0 0 / 12%);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>dsh-boot-splash — 视觉预览</h1>
+    <p class="note">同一套 CSS / 标记同时用于「原生启动窗口」与「网页内启动浮层」，深浅色跟随 DSH 主题。</p>
+
+    <div class="grid">
+      <figure>
+        <figcaption>① 原生启动窗口 · <b>加载插件（深色）</b> — 进度来自真实插件激活计数</figcaption>
+        <div class="frame" data-theme="dark">
+          <div class="dshs" data-dshs data-dshs-surface="window" data-dshs-theme="dark" style="--dshs-progress: 0.42">
+            <div class="dshs-card">
+              <div class="dshs-mark">HARNESS</div>
+              <div class="dshs-bar" data-indeterminate="false"><span class="dshs-bar-fill"></span></div>
+              <div class="dshs-meta">
+                <span class="dshs-sigil" aria-hidden="true"></span>
+                <span class="dshs-status">正在加载插件</span>
+                <span class="dshs-elapsed">12.4s</span>
+              </div>
+              <div class="dshs-detail">dsh-llm-deepseek-account</div>
+              <ol class="dshs-steps">
+                <li class="dshs-step" data-state="done"><span class="dshs-step-dot"></span>服务</li>
+                <li class="dshs-step" data-state="active"><span class="dshs-step-dot"></span>插件</li>
+                <li class="dshs-step" data-state="pending"><span class="dshs-step-dot"></span>界面</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <figure>
+        <figcaption>② 原生启动窗口 · <b>刚启动、进度未知（浅色）</b> — 不确定态用扫掠段</figcaption>
+        <div class="frame" data-theme="light">
+          <div class="dshs" data-dshs data-dshs-surface="window" data-dshs-theme="light">
+            <div class="dshs-card">
+              <div class="dshs-mark">HARNESS</div>
+              <div class="dshs-bar" data-indeterminate="true"><span class="dshs-bar-fill"></span></div>
+              <div class="dshs-meta">
+                <span class="dshs-sigil" aria-hidden="true"></span>
+                <span class="dshs-status">正在启动引擎</span>
+                <span class="dshs-elapsed">0.6s</span>
+              </div>
+              <div class="dshs-detail"></div>
+              <ol class="dshs-steps">
+                <li class="dshs-step" data-state="active"><span class="dshs-step-dot"></span>服务</li>
+                <li class="dshs-step" data-state="pending"><span class="dshs-step-dot"></span>插件</li>
+                <li class="dshs-step" data-state="pending"><span class="dshs-step-dot"></span>界面</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <figure>
+        <figcaption>③ 窗口出现后 · <b>激活界面插件（深色）</b> — 与原生窗口同一张卡片，接力无缝</figcaption>
+        <div class="frame app" data-theme="dark">
+          <div class="chrome">DeepSeek Harness Desktop<span class="dotr"><i></i><i></i><i></i></span></div>
+          <div class="dshs" data-dshs data-dshs-theme="dark" style="--dshs-progress: 0.68">
+            <div class="dshs-card">
+              <div class="dshs-mark">HARNESS</div>
+              <div class="dshs-bar" data-indeterminate="false"><span class="dshs-bar-fill"></span></div>
+              <div class="dshs-meta">
+                <span class="dshs-sigil" aria-hidden="true"></span>
+                <span class="dshs-status">正在激活界面插件</span>
+                <span class="dshs-elapsed">0.4s</span>
+              </div>
+              <div class="dshs-detail">已激活 68% 界面插件</div>
+              <ol class="dshs-steps">
+                <li class="dshs-step" data-state="done"><span class="dshs-step-dot"></span>服务</li>
+                <li class="dshs-step" data-state="active"><span class="dshs-step-dot"></span>插件</li>
+                <li class="dshs-step" data-state="pending"><span class="dshs-step-dot"></span>界面</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </figure>
+
+      <figure>
+        <figcaption>④ 渐入就绪 · <b>载入工作区（浅色）</b> — 完成后 260ms 淡出</figcaption>
+        <div class="frame app" data-theme="light">
+          <div class="chrome">DeepSeek Harness Desktop<span class="dotr"><i></i><i></i><i></i></span></div>
+          <div class="dshs" data-dshs data-dshs-theme="light" style="--dshs-progress: 0.93">
+            <div class="dshs-card">
+              <div class="dshs-mark">HARNESS</div>
+              <div class="dshs-bar" data-indeterminate="false"><span class="dshs-bar-fill"></span></div>
+              <div class="dshs-meta">
+                <span class="dshs-sigil" aria-hidden="true"></span>
+                <span class="dshs-status">正在载入工作区</span>
+                <span class="dshs-elapsed">1.6s</span>
+              </div>
+              <div class="dshs-detail">~/project/demo</div>
+              <ol class="dshs-steps">
+                <li class="dshs-step" data-state="done"><span class="dshs-step-dot"></span>服务</li>
+                <li class="dshs-step" data-state="done"><span class="dshs-step-dot"></span>插件</li>
+                <li class="dshs-step" data-state="active"><span class="dshs-step-dot"></span>界面</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </body>
+</html>

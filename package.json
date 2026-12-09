@@ -1,0 +1,52 @@
+{
+  "name": "dsh-boot-splash",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DSH startup splash: a native splash window driven by real Host boot progress plus an in-page overlay for the served Web GUI, styled after DSH's own boot card.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tianshiemo7/dsh-boot-splash.git"
+  },
+  "homepage": "https://github.com/tianshiemo7/dsh-boot-splash#readme",
+  "bugs": {
+    "url": "https://github.com/tianshiemo7/dsh-boot-splash/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "dsh",
+    "plugin",
+    "splash-screen",
+    "startup"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml"
+  ],
+  "scripts": {
+    "build": "node scripts/build-assets.mjs",
+    "test:tail": "node verify/tail-test.mjs",
+    "test:inject": "node verify/inject-test.mjs",
+    "verify:patch": "powershell -NoProfile -ExecutionPolicy Bypass -File desktop/verify-patch.ps1"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

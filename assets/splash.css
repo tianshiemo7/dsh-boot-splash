@@ -1,0 +1,347 @@
+/*
+ * dsh-boot-splash — shared visual language for both startup surfaces.
+ *
+ * Source of truth for:
+ *   - the in-page overlay injected into the served Web GUI index.html
+ *   - the native Electron startup window (lib/native-ui/startup-splash.html)
+ *
+ * Design rules (mirrors the shipped DSH boot card in
+ * @deepseek-ai/dsh-web-frontend/dist/assets/index-*.css):
+ *   - monochrome type on the canvas colour, one business-blue accent dot
+ *   - 16px / 600 / letter-spacing .08em wordmark
+ *   - 12px status, 11px tertiary detail, tabular numerals for elapsed time
+ *   - token first, literal fallback second, so it paints before the theme
+ *     client bundle installs --dsw-alias-* (Phase 0) and stays in sync after.
+ */
+
+.dshs {
+	/* Phase 1 (theme client bundle installed) → Phase 0 (host boot style) → literal */
+	--dshs-bg: var(--dsw-alias-bg-base, var(--dsh-boot-bg, #fff));
+	--dshs-fg: var(--dsw-alias-label-primary, var(--dsh-boot-label-primary, #0f1115));
+	--dshs-fg-2: var(--dsw-alias-label-secondary, var(--dsh-boot-label-secondary, #61666b));
+	--dshs-fg-3: var(--dsw-alias-label-tertiary, var(--dsh-boot-label-tertiary, #81858c));
+	--dshs-line: var(--dsw-alias-border-l2, var(--dsh-boot-border, rgb(0 0 0 / 10%)));
+	--dshs-accent: var(--dsw-alias-state-business-primary, #4176e6);
+	--dshs-font: var(
+		--dsw-font-family,
+		-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+		"Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif
+	);
+	--dshs-mono: var(
+		--ds-font-family-code,
+		"SF Mono", "JetBrains Mono", "Fira Code", Consolas, "Liberation Mono", Menlo, Courier,
+		"PingFang SC", "Microsoft YaHei"
+	);
+	--dshs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+	position: fixed;
+	inset: 0;
+	z-index: 2147483000;
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	padding: 32px;
+	background: var(--dshs-bg);
+	color: var(--dshs-fg);
+	font-family: var(--dshs-font);
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+	opacity: 1;
+	transition: opacity 260ms ease;
+}
+
+/* The native startup window is transparent around the card: its own body
+   paints the canvas colour, and the page must not double-paint it. */
+.dshs[data-dshs-surface="window"] {
+	background: transparent;
+}
+
+.dshs[data-dshs-finishing="true"] {
+	opacity: 0;
+}
+
+/* Explicit theme override for the native window (no theme tokens available
+   before the Host boots); the in-page overlay never sets this attribute. */
+[data-dshs-theme="light"] .dshs,
+.dshs[data-dshs-theme="light"] {
+	--dshs-bg: #fff;
+	--dshs-fg: #0f1115;
+	--dshs-fg-2: #61666b;
+	--dshs-fg-3: #81858c;
+	--dshs-line: rgb(0 0 0 / 10%);
+	--dshs-accent: #4176e6;
+}
+
+[data-dshs-theme="dark"] .dshs,
+.dshs[data-dshs-theme="dark"] {
+	--dshs-bg: #151517;
+	--dshs-fg: #f9fafb;
+	--dshs-fg-2: #cfd3d6;
+	--dshs-fg-3: #adb2b8;
+	--dshs-line: rgb(255 255 255 / 12%);
+	--dshs-accent: #7aaaff;
+}
+
+.dshs-card {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	width: 300px;
+	max-width: 100%;
+	gap: 16px;
+	animation: dshs-rise 420ms var(--dshs-ease) both;
+}
+
+@keyframes dshs-rise {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.dshs-mark {
+	font-size: 16px;
+	line-height: 24px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	text-align: center;
+	color: var(--dshs-fg);
+	animation: dshs-breathe 3s ease-in-out infinite;
+}
+
+@keyframes dshs-breathe {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.82;
+	}
+}
+
+/* ---- progress bar ------------------------------------------------------ */
+
+.dshs-bar {
+	position: relative;
+	height: 2px;
+	border-radius: 999px;
+	overflow: hidden;
+	background: var(--dshs-line);
+}
+
+.dshs-bar-fill {
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: calc(var(--dshs-progress, 0) * 100%);
+	border-radius: inherit;
+	background: var(--dshs-fg);
+	transition: width 720ms var(--dshs-ease);
+}
+
+.dshs-bar-fill::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		90deg,
+		transparent 0%,
+		rgb(255 255 255 / 0.55) 50%,
+		transparent 100%
+	);
+	transform: translateX(-120%);
+	animation: dshs-scan 1.9s linear infinite;
+}
+
+@keyframes dshs-scan {
+	to {
+		transform: translateX(120%);
+	}
+}
+
+/* Unknown progress: a short segment sweeps the track instead of a fill. */
+.dshs-bar[data-indeterminate="true"] .dshs-bar-fill {
+	width: 32%;
+	transition: none;
+	animation: dshs-sweep 1.5s var(--dshs-ease) infinite;
+}
+
+.dshs-bar[data-indeterminate="true"] .dshs-bar-fill::after {
+	display: none;
+}
+
+@keyframes dshs-sweep {
+	0% {
+		transform: translateX(-110%);
+	}
+	100% {
+		transform: translateX(320%);
+	}
+}
+
+/* ---- status line ------------------------------------------------------- */
+
+.dshs-meta {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+.dshs-sigil {
+	position: relative;
+	flex: none;
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+	background: var(--dshs-accent);
+}
+
+.dshs-sigil::after {
+	content: "";
+	position: absolute;
+	inset: -3px;
+	border-radius: inherit;
+	border: 1px solid var(--dshs-accent);
+	opacity: 0;
+	animation: dshs-sigil 1.8s ease-out infinite;
+}
+
+@keyframes dshs-sigil {
+	0% {
+		opacity: 0.55;
+		transform: scale(0.6);
+	}
+	70%,
+	100% {
+		opacity: 0;
+		transform: scale(1.35);
+	}
+}
+
+.dshs-status {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-size: 12px;
+	line-height: 18px;
+	color: var(--dshs-fg-2);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	transition: color 200ms ease;
+}
+
+.dshs-elapsed {
+	flex: none;
+	font-size: 11px;
+	line-height: 16px;
+	color: var(--dshs-fg-3);
+	font-variant-numeric: tabular-nums;
+	font-feature-settings: "tnum" 1;
+}
+
+/* ---- current loading detail ------------------------------------------- */
+
+.dshs-detail {
+	min-height: 16px;
+	font-family: var(--dshs-mono);
+	font-size: 11px;
+	line-height: 16px;
+	color: var(--dshs-fg-3);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	transition: opacity 180ms ease;
+}
+
+.dshs-detail:empty {
+	opacity: 0;
+}
+
+/* ---- stage rail -------------------------------------------------------- */
+
+.dshs-steps {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 18px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.dshs-step {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 11px;
+	line-height: 16px;
+	color: var(--dshs-fg-3);
+	transition:
+		color 260ms ease,
+		opacity 260ms ease;
+}
+
+.dshs-step-dot {
+	position: relative;
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background: currentColor;
+	opacity: 0.45;
+	transition:
+		opacity 260ms ease,
+		box-shadow 260ms ease,
+		background 260ms ease;
+}
+
+.dshs-step[data-state="done"] {
+	color: var(--dshs-fg-2);
+}
+
+.dshs-step[data-state="done"] .dshs-step-dot {
+	opacity: 1;
+}
+
+.dshs-step[data-state="active"] {
+	color: var(--dshs-fg);
+}
+
+.dshs-step[data-state="active"] .dshs-step-dot {
+	background: var(--dshs-accent);
+	opacity: 1;
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--dshs-accent) 22%, transparent);
+}
+
+/* ---- terminal states --------------------------------------------------- */
+
+.dshs[data-dshs-state="done"] .dshs-sigil {
+	background: var(--dshs-fg);
+}
+
+.dshs[data-dshs-state="done"] .dshs-sigil::after {
+	animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dshs-card,
+	.dshs-mark,
+	.dshs-bar-fill::after,
+	.dshs-sigil::after,
+	.dshs-bar[data-indeterminate="true"] .dshs-bar-fill {
+		animation: none;
+	}
+
+	.dshs-mark {
+		background-image: none;
+		-webkit-text-fill-color: currentColor;
+	}
+
+	.dshs-bar-fill {
+		transition: none;
+	}
+}
