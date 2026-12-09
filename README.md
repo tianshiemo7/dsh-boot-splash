@@ -1,7 +1,5 @@
 # dsh-boot-splash
 
-> **DSH Desktop 启动动画** — 把「点开 DSH 之后 7–25 秒没有任何窗口」换成一张会说话、有真实进度的启动卡片。
-
 <p align="center">
   <img src="design/splash-dark.svg" width="620" alt="DSH 原生启动窗口（深色）：HARNESS 字标、2px 进度条、正在加载插件、已用时间与三段阶段导轨">
 </p>
