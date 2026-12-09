@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 480 300" role="img" aria-labelledby="title desc">
+  <title id="title">dsh-boot-splash — in-page overlay inside the DSH window, dark</title>
+  <desc id="desc">A 480 × 300 app window with a thin title strip and the same startup card painted over the page: progress at 68 %, “正在激活界面插件”, 1.2 s elapsed, “已激活 81% 界面插件” as detail, and the rail with 插件 active.</desc>
+
+  <style>
+    .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .mono { font-family: "SF Mono", "JetBrains Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace; }
+
+    .app { fill: #151517; stroke: rgb(255 255 255 / 8%); stroke-width: 1; }
+    .chrome { fill: #1a1a1c; }
+    .chrome-line { stroke: rgb(255 255 255 / 6%); stroke-width: 1; }
+    .chrome-title { font-size: 11px; fill: #8d9299; }
+    .chrome-dot { fill: rgb(255 255 255 / 14%); }
+
+    .mark {
+      font-size: 16px; font-weight: 600; letter-spacing: 0.08em;
+      fill: #f9fafb; text-anchor: middle;
+    }
+
+    .bar-track { fill: rgb(255 255 255 / 12%); }
+    .bar-fill { fill: #f9fafb; }
+    .bar-sheen { fill: url(#sheen); }
+
+    .sigil-ring { fill: none; stroke: #7aaaff; stroke-width: 1; }
+    .sigil-ring.inner { opacity: 0.3; }
+    .sigil-ring.outer { opacity: 0.12; }
+    .sigil { fill: #7aaaff; }
+
+    .status { font-size: 12px; fill: #cfd3d6; }
+    .elapsed {
+      font-size: 11px; fill: #adb2b8; text-anchor: end;
+      font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
+    }
+    .detail { font-size: 11px; fill: #adb2b8; }
+
+    .step { font-size: 11px; fill: #adb2b8; }
+    .step.done { fill: #cfd3d6; }
+    .step.active { fill: #f9fafb; }
+    .dot { fill: #adb2b8; opacity: 0.45; }
+    .dot.done { fill: #cfd3d6; opacity: 1; }
+    .dot.active { fill: #7aaaff; opacity: 1; }
+    .dot-halo { fill: #7aaaff; opacity: 0.22; }
+  </style>
+
+  <defs>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0" />
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="window">
+      <rect x="0.5" y="0.5" width="479" height="299" rx="10" />
+    </clipPath>
+  </defs>
+
+  <rect class="app" x="0.5" y="0.5" width="479" height="299" rx="10" />
+
+  <g clip-path="url(#window)">
+    <!-- window chrome (shown for context; the overlay paints over the page) -->
+    <rect class="chrome" x="0" y="0" width="480" height="34" />
+    <line class="chrome-line" x1="0" y1="34.5" x2="480" y2="34.5" />
+    <text class="font chrome-title" x="12" y="21.5">DeepSeek Harness Desktop</text>
+    <circle class="chrome-dot" cx="438" cy="17" r="4.5" />
+    <circle class="chrome-dot" cx="450" cy="17" r="4.5" />
+    <circle class="chrome-dot" cx="462" cy="17" r="4.5" />
+
+    <!-- in-page overlay card: 300 × 140, centred in the page area -->
+    <text class="font mark" x="240" y="114">HARNESS</text>
+
+    <rect class="bar-track" x="90" y="137" width="300" height="2" rx="1" />
+    <rect class="bar-fill" x="90" y="137" width="204" height="2" rx="1" />
+    <rect class="bar-sheen" x="112" y="137" width="34" height="2" opacity="0.6" />
+
+    <circle class="sigil-ring outer" cx="92.5" cy="164" r="7" />
+    <circle class="sigil-ring inner" cx="92.5" cy="164" r="4.5" />
+    <circle class="sigil" cx="92.5" cy="164" r="2.5" />
+    <text class="font status" x="103" y="168.5">正在激活界面插件</text>
+    <text class="font elapsed" x="390" y="168">1.2s</text>
+
+    <text class="font mono detail" x="90" y="201">已激活 81% 界面插件</text>
+
+    <circle class="dot done" cx="176" cy="229" r="2" />
+    <text class="font step done" x="184" y="233">服务</text>
+
+    <circle class="dot-halo" cx="226" cy="229" r="5" />
+    <circle class="dot active" cx="226" cy="229" r="2" />
+    <text class="font step active" x="234" y="233">插件</text>
+
+    <circle class="dot" cx="276" cy="229" r="2" />
+    <text class="font step" x="284" y="233">界面</text>
+  </g>
+</svg>

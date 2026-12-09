@@ -11,10 +11,9 @@ test/
 __pycache__/
 *.pyc
 
-# Verification screenshots are machine-specific (they contain the local desktop),
-# except the hand-built design mock.
+# Verification screenshots are machine-specific (they contain the local desktop).
+# README previews are hand-written SVG + CSS in design/, not screenshots.
 *.png
-!design/preview.png
 *.jpg
 *.log
 

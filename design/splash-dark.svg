@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 460 230" role="img" aria-labelledby="title desc">
+  <title id="title">dsh-boot-splash — native startup window, dark, loading plugins</title>
+  <desc id="desc">A frameless 460 × 230 window on #151517 with the HARNESS wordmark, a 2 px progress bar at 50 %, the status line “正在加载插件”, the elapsed time 12.4 s, the detail “96/180 @deepseek-ai/dsh-llm-deepseek” and the three-stage rail 服务 / 插件 / 界面 with 插件 active.</desc>
+
+  <style>
+    .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .mono { font-family: "SF Mono", "JetBrains Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace; }
+
+    .window { fill: #151517; stroke: rgb(255 255 255 / 8%); stroke-width: 1; }
+
+    .mark {
+      font-size: 16px; font-weight: 600; letter-spacing: 0.08em;
+      fill: #f9fafb; text-anchor: middle;
+    }
+
+    .bar-track { fill: rgb(255 255 255 / 12%); }
+    .bar-fill { fill: #f9fafb; }
+    .bar-sheen { fill: url(#sheen); }
+
+    .sigil-ring { fill: none; stroke: #7aaaff; stroke-width: 1; }
+    .sigil-ring.inner { opacity: 0.3; }
+    .sigil-ring.outer { opacity: 0.12; }
+    .sigil { fill: #7aaaff; }
+
+    .status { font-size: 12px; fill: #cfd3d6; }
+    .elapsed {
+      font-size: 11px; fill: #adb2b8; text-anchor: end;
+      font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
+    }
+
+    .detail { font-size: 11px; fill: #adb2b8; }
+
+    .step { font-size: 11px; fill: #adb2b8; }
+    .step.done { fill: #cfd3d6; }
+    .step.active { fill: #f9fafb; }
+    .dot { fill: #adb2b8; opacity: 0.45; }
+    .dot.done { fill: #cfd3d6; opacity: 1; }
+    .dot.active { fill: #7aaaff; opacity: 1; }
+    .dot-halo { fill: #7aaaff; opacity: 0.22; }
+  </style>
+
+  <defs>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0" />
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- the frameless window itself -->
+  <rect class="window" x="0.5" y="0.5" width="459" height="229" rx="10" />
+
+  <!-- card: 300 × 140, centred -->
+  <text class="font mark" x="230" y="62">HARNESS</text>
+
+  <!-- progress bar: 2 px track, 96/180 plugins → 50 % -->
+  <rect class="bar-track" x="80" y="85" width="300" height="2" rx="1" />
+  <rect class="bar-fill" x="80" y="85" width="152" height="2" rx="1" />
+  <rect class="bar-sheen" x="110" y="85" width="34" height="2" opacity="0.6" />
+
+  <!-- status line -->
+  <circle class="sigil-ring outer" cx="82.5" cy="112" r="7" />
+  <circle class="sigil-ring inner" cx="82.5" cy="112" r="4.5" />
+  <circle class="sigil" cx="82.5" cy="112" r="2.5" />
+  <text class="font status" x="93" y="116.5">正在加载插件</text>
+  <text class="font elapsed" x="380" y="116">12.4s</text>
+
+  <!-- current loading detail -->
+  <text class="font mono detail" x="80" y="149" xml:space="preserve">96/180  @deepseek-ai/dsh-llm-deepseek</text>
+
+  <!-- stage rail -->
+  <g>
+    <circle class="dot done" cx="166" cy="177" r="2" />
+    <text class="font step done" x="174" y="181">服务</text>
+
+    <circle class="dot-halo" cx="216" cy="177" r="5" />
+    <circle class="dot active" cx="216" cy="177" r="2" />
+    <text class="font step active" x="224" y="181">插件</text>
+
+    <circle class="dot" cx="266" cy="177" r="2" />
+    <text class="font step" x="274" y="181">界面</text>
+  </g>
+</svg>

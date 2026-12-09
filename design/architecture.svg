@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="340" viewBox="0 0 880 340" role="img" aria-labelledby="title desc">
+  <title id="title">How dsh-boot-splash covers the DSH Desktop boot sequence</title>
+  <desc id="desc">A sketch of the boot timeline: a 0.6 s prelude, then 7–25 s of host-boot with no window, then the renderer. A patched Electron main opens the native splash window at the start of host-boot; a DSH plugin paints the in-page overlay once the window exists. Below the timeline, three notes explain the two patches and the plugin.</desc>
+
+  <style>
+    .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .mono { font-family: "SF Mono", "JetBrains Mono", Consolas, "Liberation Mono", monospace; }
+
+    .panel { fill: #101114; stroke: rgb(255 255 255 / 6%); stroke-width: 1; }
+
+    .bracket { fill: none; stroke: #4a4f57; stroke-width: 1; stroke-linecap: square; }
+    .bracket-label { font-size: 11.5px; fill: #adb2b8; }
+    .bracket-label.accent { fill: #9dc0ff; }
+
+    .cell { stroke-width: 1; }
+    .cell.rest { fill: #23252b; stroke: #34373e; }
+    .cell.silent { fill: #1a2130; stroke: #3a5a8f; stroke-dasharray: 3 3; }
+    .cell-title { font-size: 12.5px; fill: #f9fafb; text-anchor: middle; }
+    .cell-sub { font-size: 11px; fill: #9aa0a8; text-anchor: middle; }
+    .tick { font-size: 10px; fill: #6f7379; text-anchor: middle; }
+
+    .col-head {
+      font-size: 10px; font-weight: 600; fill: #7aaaff;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .col-body { font-size: 11px; fill: #9aa0a8; }
+
+    .note { font-size: 10.5px; fill: #6f7379; }
+  </style>
+
+  <rect class="panel" x="0.5" y="0.5" width="879" height="339" rx="12" />
+
+  <!-- coverage brackets -->
+
+  <!-- in-page overlay: renderer → app commit -->
+  <g>
+    <path class="bracket" d="M 648 48 v -8 h 190 v 8" />
+    <text class="font bracket-label" x="743" y="30" text-anchor="middle">in-page overlay · DSH plugin</text>
+  </g>
+
+  <!-- native splash window: from the host boot to the first paint -->
+  <g>
+    <path class="bracket" d="M 158 88 v -8 h 680 v 8" />
+    <text class="font bracket-label accent" x="498" y="70" text-anchor="middle">native splash window · Electron shell patch</text>
+  </g>
+
+  <!-- boot tape -->
+
+  <rect class="cell rest" x="48" y="112" width="110" height="76" rx="6" />
+  <text class="font cell-title" x="103" y="145">prelude</text>
+  <text class="font cell-sub" x="103" y="164">≈0.6 s</text>
+
+  <rect class="cell silent" x="158" y="112" width="490" height="76" rx="6" />
+  <text class="font cell-title" x="403" y="145">host-boot</text>
+  <text class="font cell-sub" x="403" y="164">7–25 s · no window exists · no feedback</text>
+
+  <rect class="cell rest" x="648" y="112" width="190" height="76" rx="6" />
+  <text class="font cell-title" x="743" y="145">renderer</text>
+  <text class="font cell-sub" x="743" y="164">≈2.6 s</text>
+
+  <!-- time labels -->
+  <text class="font tick" x="48" y="104">0 s</text>
+  <text class="font tick" x="158" y="104">0.6 s</text>
+  <text class="font tick" x="648" y="104">≈19 s</text>
+  <text class="font tick" x="838" y="104">≈22 s</text>
+
+  <!-- what each piece does -->
+
+  <g>
+    <text class="font col-head" x="48" y="222">PATCH · ELECTRON MAIN</text>
+    <text class="font col-body" x="48" y="242">opens the splash window before the Host</text>
+    <text class="font col-body" x="48" y="259">boot; tails progress, pushes it to the card</text>
+  </g>
+
+  <g>
+    <text class="font col-head" x="330" y="222">PATCH · HOST SUBPROCESS</text>
+    <text class="font col-body" x="330" y="242">writes real plugin activation counts every</text>
+    <text class="font col-body" x="330" y="259">120 ms: done / total + the last plugin name</text>
+  </g>
+
+  <g>
+    <text class="font col-head" x="612" y="222">PLUGIN · CLIENT HALF</text>
+    <text class="font col-body" x="612" y="242">reports milestones after the window paints,</text>
+    <text class="font col-body" x="612" y="259">hands off at the React app commit</text>
+  </g>
+
+  <text class="font note" x="48" y="310">Sketch, not to scale. Progress moves on real milestones only — a slow disk never produces a lying bar.</text>
+</svg>

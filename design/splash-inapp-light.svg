@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 480 300" role="img" aria-labelledby="title desc">
+  <title id="title">dsh-boot-splash — in-page overlay inside the DSH window, light</title>
+  <desc id="desc">A 480 × 300 light app window with a thin title strip and the startup card over the page: progress at 82 %, “正在载入工作区”, 1.6 s elapsed, “已激活 100% 界面插件” as detail, and the rail with 界面 active.</desc>
+
+  <style>
+    .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    .mono { font-family: "SF Mono", "JetBrains Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace; }
+
+    .app { fill: #fff; stroke: rgb(0 0 0 / 10%); stroke-width: 1; }
+    .chrome { fill: #fafafa; }
+    .chrome-line { stroke: rgb(0 0 0 / 7%); stroke-width: 1; }
+    .chrome-title { font-size: 11px; fill: #8a8d92; }
+    .chrome-dot { fill: rgb(0 0 0 / 12%); }
+
+    .mark {
+      font-size: 16px; font-weight: 600; letter-spacing: 0.08em;
+      fill: #0f1115; text-anchor: middle;
+    }
+
+    .bar-track { fill: rgb(0 0 0 / 10%); }
+    .bar-fill { fill: #0f1115; }
+
+    .sigil-ring { fill: none; stroke: #4176e6; stroke-width: 1; }
+    .sigil-ring.inner { opacity: 0.3; }
+    .sigil-ring.outer { opacity: 0.12; }
+    .sigil { fill: #4176e6; }
+
+    .status { font-size: 12px; fill: #61666b; }
+    .elapsed {
+      font-size: 11px; fill: #81858c; text-anchor: end;
+      font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;
+    }
+    .detail { font-size: 11px; fill: #81858c; }
+
+    .step { font-size: 11px; fill: #81858c; }
+    .step.done { fill: #61666b; }
+    .step.active { fill: #0f1115; }
+    .dot { fill: #81858c; opacity: 0.45; }
+    .dot.done { fill: #61666b; opacity: 1; }
+    .dot.active { fill: #4176e6; opacity: 1; }
+    .dot-halo { fill: #4176e6; opacity: 0.22; }
+  </style>
+
+  <defs>
+    <clipPath id="window">
+      <rect x="0.5" y="0.5" width="479" height="299" rx="10" />
+    </clipPath>
+  </defs>
+
+  <rect class="app" x="0.5" y="0.5" width="479" height="299" rx="10" />
+
+  <g clip-path="url(#window)">
+    <rect class="chrome" x="0" y="0" width="480" height="34" />
+    <line class="chrome-line" x1="0" y1="34.5" x2="480" y2="34.5" />
+    <text class="font chrome-title" x="12" y="21.5">DeepSeek Harness Desktop</text>
+    <circle class="chrome-dot" cx="438" cy="17" r="4.5" />
+    <circle class="chrome-dot" cx="450" cy="17" r="4.5" />
+    <circle class="chrome-dot" cx="462" cy="17" r="4.5" />
+
+    <text class="font mark" x="240" y="114">HARNESS</text>
+
+    <rect class="bar-track" x="90" y="137" width="300" height="2" rx="1" />
+    <rect class="bar-fill" x="90" y="137" width="246" height="2" rx="1" />
+
+    <circle class="sigil-ring outer" cx="92.5" cy="164" r="7" />
+    <circle class="sigil-ring inner" cx="92.5" cy="164" r="4.5" />
+    <circle class="sigil" cx="92.5" cy="164" r="2.5" />
+    <text class="font status" x="103" y="168.5">正在载入工作区</text>
+    <text class="font elapsed" x="390" y="168">1.6s</text>
+
+    <text class="font mono detail" x="90" y="201">已激活 100% 界面插件</text>
+
+    <circle class="dot done" cx="176" cy="229" r="2" />
+    <text class="font step done" x="184" y="233">服务</text>
+
+    <circle class="dot done" cx="226" cy="229" r="2" />
+    <text class="font step done" x="234" y="233">插件</text>
+
+    <circle class="dot-halo" cx="276" cy="229" r="5" />
+    <circle class="dot active" cx="276" cy="229" r="2" />
+    <text class="font step active" x="284" y="233">界面</text>
+  </g>
+</svg>
