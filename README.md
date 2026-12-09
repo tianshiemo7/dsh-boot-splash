@@ -12,16 +12,13 @@
 </p>
 
 <p align="center">
-  <a href="https://tianshiemo7.github.io/dsh-boot-splash/design/preview.html">▶ 在线预览（CSS 实时渲染，非截图）</a>
+  <a href="https://tianshiemo7.github.io/dsh-boot-splash/design/preview.html">▶ 在线预览</a>
 </p>
 
-点开 DSH 的第一秒，屏幕上出现一张和 DSH 官方启动卡片同风格的界面：`HARNESS` 字标、2px 进度条、当前正在加载的插件或界面阶段、已用时间、三段阶段导轨（服务 → 插件 → 界面）。界面真正可用时淡出，交接给 React 应用。
-
-进度不是按时间"估算"的百分比，而是来自 Host 进程里**真实激活的插件数量**：慢一点就慢一点，不会骗人。
 
 ## 它解决什么问题
 
-DSH Desktop 把整棵插件树放在一个隔离的 Host 子进程（Electron `utilityProcess`）里挂载。在挂载完成之前，**应用不创建任何窗口**。所以从双击图标到看见界面之间，有一段纯黑（准确说是"什么都没发生"）的等待：
+DSH Desktop 把整棵插件树放在一个隔离的 Host 子进程（Electron `utilityProcess`）里挂载。在挂载完成之前，**应用不创建任何窗口**。所以从双击图标到看见界面之间，有一段纯黑的等待：
 
 | 阶段 | 实测耗时 | 屏幕上看到什么 |
 |---|---|---|
